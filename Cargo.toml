@@ -1,187 +1,199 @@
-[workspace.package]
-version = "0.1.0"
-edition = "2021"
-rust-version = "1.86"
-license = "MIT OR Apache-2.0"
-homepage = "https://github.com/flashbots/op-rbuilder"
-repository = "https://github.com/flashbots/op-rbuilder"
-exclude = [".github/"]
+[package]
+name = "op-rbuilder"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+default-run = "op-rbuilder"
 
-[workspace]
-members = [ "crates/op-rbuilder", "crates/tdx-quote-provider"]
-default-members = ["crates/op-rbuilder"]
-resolver = "2"
+[dependencies]
+reth.workspace = true
+reth-optimism-node.workspace = true
+reth-optimism-cli.workspace = true
+reth-optimism-chainspec.workspace = true
+reth-optimism-payload-builder.workspace = true
+reth-optimism-evm.workspace = true
+reth-optimism-consensus.workspace = true
+reth-optimism-primitives.workspace = true
+reth-optimism-txpool.workspace = true
+reth-cli.workspace = true
+reth-cli-commands.workspace = true
+reth-cli-util.workspace = true
+reth-db.workspace = true
+reth-payload-primitives.workspace = true
+reth-evm.workspace = true
+reth-exex.workspace = true
+reth-chainspec.workspace = true
+reth-primitives.workspace = true
+reth-primitives-traits.workspace = true
+reth-node-api.workspace = true
+reth-rpc-engine-api.workspace = true
+reth-node-core.workspace = true
+reth-basic-payload-builder.workspace = true
+reth-payload-builder.workspace = true
+reth-node-ethereum.workspace = true
+reth-chain-state.workspace = true
+reth-execution-types.workspace = true
+reth-metrics.workspace = true
+reth-provider.workspace = true
+reth-revm.workspace = true
+reth-trie.workspace = true
+reth-rpc-layer.workspace = true
+reth-payload-builder-primitives.workspace = true
+reth-payload-util.workspace = true
+reth-transaction-pool.workspace = true
+reth-network-peers.workspace = true
+reth-testing-utils.workspace = true
+reth-optimism-forks.workspace = true
+reth-node-builder.workspace = true
+reth-storage-api.workspace = true
+reth-rpc-api.workspace = true
+reth-rpc-eth-types.workspace = true
+reth-optimism-rpc.workspace = true
+reth-tasks.workspace = true
+reth-tracing-otlp = { workspace = true, optional = true }
 
-# Speed up compilation time for dev builds by reducing emitted debug info.
-# NOTE: Debuggers may provide less useful information with this setting.
-# Uncomment this section if you're using a debugger.
-[profile.dev]
-# https://davidlattimore.github.io/posts/2024/02/04/speeding-up-the-rust-edit-build-run-cycle.html
-debug = "line-tables-only"
-split-debuginfo = "unpacked"
+alloy-primitives.workspace = true
+alloy-consensus.workspace = true
+alloy-contract.workspace = true
+alloy-eips.workspace = true
+alloy-rpc-types-beacon.workspace = true
+alloy-rpc-types-engine.workspace = true
+alloy-transport-http.workspace = true
+alloy-rpc-types-eth.workspace = true
+alloy-rpc-client.workspace = true
+alloy-transport.workspace = true
+alloy-network.workspace = true
+alloy-provider.workspace = true
+alloy-serde.workspace = true
+alloy-json-rpc.workspace = true
+alloy-signer-local.workspace = true
+alloy-sol-types.workspace = true
 
-# Speed up tests.
-[profile.dev.package]
-proptest.opt-level = 3
-rand_chacha.opt-level = 3
-rand_xorshift.opt-level = 3
-unarray.opt-level = 3
+# op
+alloy-op-evm.workspace = true
+op-alloy-consensus.workspace = true
+op-alloy-rpc-types-engine.workspace = true
+op-alloy-rpc-types.workspace = true
+op-alloy-network.workspace = true
+op-alloy-flz.workspace = true
 
-# Like release, but with full debug symbols. Useful for e.g. `perf`.
-[profile.debug-fast]
-inherits = "release"
-debug = true
-lto = "thin"
+revm.workspace = true
+op-revm.workspace = true
 
-[profile.maxperf]
-inherits = "release"
-lto = "fat"
-codegen-units = 1
-incremental = false
+tracing.workspace = true
+eyre.workspace = true
+serde_with.workspace = true
+serde.workspace = true
+secp256k1.workspace = true
+tokio.workspace = true
+jsonrpsee = { workspace = true }
+jsonrpsee-core = { workspace = true }
+jsonrpsee-types = { workspace = true }
+async-trait = { workspace = true }
+clap_builder = { workspace = true }
+clap.workspace = true
+derive_more.workspace = true
+metrics.workspace = true
+serde_json.workspace = true
+tokio-util.workspace = true
+thiserror.workspace = true
+parking_lot.workspace = true
+url.workspace = true
+anyhow = "1"
+opentelemetry = { workspace = true, optional = true }
 
-[workspace.dependencies]
-reth = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-chain-state = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-cli-commands = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-cli-util = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-db = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-db-common = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-payload-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-node-api = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-rpc-engine-api = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-node-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-trie = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-trie-parallel = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-basic-payload-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-node-core = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-primitives-traits = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-provider = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0", features = [
-    "test-utils",
-] }
-
-reth-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-storage-api = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-rpc-api = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-evm = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-evm-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-execution-errors = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-exex = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-tasks = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-metrics = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-trie-db = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-payload-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-transaction-pool = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-execution-types = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-revm = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-payload-builder-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-payload-util = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-rpc-layer = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-network-peers = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-testing-utils = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-node-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-rpc-eth-types = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-tracing-otlp = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-ipc = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-
-# reth optimism
-reth-optimism-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-consensus = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-forks = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-evm = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-node = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-payload-builder = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-chainspec = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-txpool = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0" }
-reth-optimism-rpc = { git = "https://github.com/paradigmxyz/reth", tag = "v1.6.0", features = [
-    "client",
-] }
-
-revm = { version = "27.0.3", features = [
-    "std",
-    "secp256k1",
-    "optional_balance_check",
-], default-features = false }
-revm-inspectors = { version = "0.27", default-features = false }
-op-revm = { version = "8.0.2", default-features = false }
-
-ethereum_ssz_derive = "0.9.0"
-ethereum_ssz = "0.9.0"
-
-alloy-primitives = { version = "1.2.0", default-features = false }
-valloy-rlp = "0.3.10"
-alloy-chains = "0.2.5"
-alloy-contract = { version = "1.0.23" }
-alloy-evm = { version = "0.15", default-features = false }
-alloy-provider = { version = "1.0.23", features = [
-    "ipc",
-    "pubsub",
-    "txpool-api",
-    "engine-api",
-] }
-alloy-pubsub = { version = "1.0.23" }
-alloy-eips = { version = "1.0.23" }
-alloy-rpc-types = { version = "1.0.23" }
-alloy-json-rpc = { version = "1.0.23" }
-alloy-transport-http = { version = "1.0.23" }
-alloy-network = { version = "1.0.23" }
-alloy-network-primitives = { version = "1.0.23" }
-alloy-transport = { version = "1.0.23" }
-alloy-node-bindings = { version = "1.0.23" }
-alloy-consensus = { version = "1.0.23", features = ["kzg"] }
-alloy-serde = { version = "1.0.23" }
-alloy-sol-types = { version = "1.2.1", features = ["json"] }
-alloy-rpc-types-beacon = { version = "1.0.23", features = ["ssz"] }
-alloy-rpc-types-engine = { version = "1.0.23", features = ["ssz"] }
-alloy-rpc-types-eth = { version = "1.0.23" }
-alloy-signer-local = { version = "1.0.23" }
-alloy-rpc-client = { version = "1.0.23" }
-alloy-genesis = { version = "1.0.23" }
-alloy-trie = { version = "0.9.0" }
-
-# optimism
-alloy-op-evm = { version = "0.15", default-features = false }
-op-alloy-rpc-types = { version = "0.18.7", default-features = false }
-op-alloy-rpc-types-engine = { version = "0.18.7", default-features = false }
-op-alloy-rpc-jsonrpsee = { version = "0.18.7", default-features = false }
-op-alloy-network = { version = "0.18.7", default-features = false }
-op-alloy-consensus = { version = "0.18.7", default-features = false }
-op-alloy-flz = { version = "0.13.1", default-features = false }
-
-async-trait = { version = "0.1.83" }
-clap = { version = "4.4.3", features = ["derive", "env", "string"] }
-clap_builder = { version = "4.5.19" }
-thiserror = { version = "1.0.64" }
-eyre = { version = "0.6.12" }
-jsonrpsee = { version = "0.25.1" }
-jsonrpsee-types = { version = "0.25.1" }
-jsonrpsee-core = { version = "0.25.1" }
-parking_lot = { version = "0.12.3" }
-tokio = { version = "1.40.0" }
-auto_impl = { version = "1.2.0" }
-reqwest = { version = "0.12.8" }
-serde = { version = "1.0.210" }
-serde_json = { version = "1.0.128" }
-serde_with = { version = "3.8.1" }
-secp256k1 = { version = "0.30" }
-derive_more = { version = "2" }
-tokio-stream = "0.1.16"
-tokio-util = "0.7.12"
-url = "2.5.2"
-warp = "0.3.7"
-flate2 = "1.0.35"
-prometheus = "0.13.4"
-ctor = "0.2"
-
-lazy_static = "1.4.0"
-tikv-jemallocator = { version = "0.6" }
-tracing = "0.1.37"
-metrics = { version = "0.24.1" }
-ahash = "0.8.6"
+tower = "0.5"
+futures = "0.3"
+futures-util = "0.3.31"
 time = { version = "0.3.36", features = ["macros", "formatting", "parsing"] }
-vergen = "9.0.4"
-vergen-git2 = "1.0.5"
-opentelemetry = { version = "0.29.1", features = ["trace"] }
+chrono = "0.4"
+uuid = { version = "1.6.1", features = ["serde", "v5", "v4"] }
+tokio-tungstenite = "0.26.2"
+rand = "0.9.0"
+tracing-subscriber = { version = "0.3.18", features = ["env-filter", "json"] }
+shellexpand = "3.1"
+serde_yaml = { version = "0.9" }
+moka = "0.12"
+http = "1.0"
+sha3 = "0.10"
+hex = "0.4"
+ureq = "2.10"
+
+rollup-boost = { git = "https://github.com/flashbots/rollup-boost", rev = "64be33fccdbe8b6c99118b5395a3949c7b73ae4c" }
+
+dashmap = { version = "6.1", optional = true }
+nanoid = { version = "0.4", optional = true }
+reth-ipc = { workspace = true, optional = true }
+tar = { version = "0.4", optional = true }
+ctor = { version = "0.4.2", optional = true }
+rlimit = { version = "0.10", optional = true }
+macros = { path = "src/tests/framework/macros", optional = true }
+testcontainers = "0.24.0"
+
+[target.'cfg(unix)'.dependencies]
+tikv-jemallocator = { version = "0.6", optional = true }
+
+[build-dependencies]
+vergen = { workspace = true, features = ["build", "cargo", "emit_and_set"] }
+vergen-git2.workspace = true
+
+[dev-dependencies]
+alloy-provider = { workspace = true, default-features = true, features = [
+    "txpool-api",
+] }
+tempfile = "3.8"
+macros = { path = "src/tests/framework/macros" }
+dashmap = { version = "6.1" }
+nanoid = { version = "0.4" }
+reth-ipc = { workspace = true }
+reth-node-builder = { workspace = true, features = ["test-utils"] }
+ctor = "0.4.2"
+rlimit = { version = "0.10" }
+
+[features]
+default = ["jemalloc"]
+
+jemalloc = [
+    "dep:tikv-jemallocator",
+    "reth-cli-util/jemalloc",
+    "reth-optimism-cli/jemalloc",
+]
+jemalloc-prof = [
+    "jemalloc",
+    "tikv-jemallocator?/profiling",
+    "reth/jemalloc-prof",
+    "reth-cli-util/jemalloc-prof",
+]
+
+min-error-logs = ["tracing/release_max_level_error"]
+min-warn-logs = ["tracing/release_max_level_warn"]
+min-info-logs = ["tracing/release_max_level_info"]
+min-debug-logs = ["tracing/release_max_level_debug"]
+min-trace-logs = ["tracing/release_max_level_trace"]
+
+testing = [
+    "dashmap",
+    "nanoid",
+    "reth-ipc",
+    "reth-node-builder/test-utils",
+    "ctor",
+    "macros",
+    "rlimit",
+]
+
+interop = []
+
+telemetry = ["reth-tracing-otlp", "opentelemetry"]
+
+custom-engine-api = []
+
+[[bin]]
+name = "op-rbuilder"
+path = "src/bin/op-rbuilder/main.rs"
+
+[[bin]]
+name = "tester"
+required-features = ["testing"]
